@@ -1,0 +1,58 @@
+{
+  "name": "planer-daftar",
+  "version": "1.0.0",
+  "description": "صدرالون — دفتر برنامه‌ریزی کارهای اهواز | Sadralon office task planner",
+  "private": true,
+  "author": "Sadralon — دفتر اهواز",
+  "license": "UNLICENSED",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420",
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && electron .",
+    "app": "electron .",
+    "dist": "npm run build && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "ir.sadralon.daftar",
+    "productName": "Sadralon",
+    "directories": { "output": "release" },
+    "files": ["dist/**", "electron/**", "assets/**"],
+    "extraResources": [],
+    "icon": "assets/icon.ico",
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Sadralon-Setup-${version}.exe",
+      "shortcutName": "صدرالون"
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.0",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.0",
+    "@fontsource-variable/vazirmatn": "^5.3.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.0"
+  }
+}
